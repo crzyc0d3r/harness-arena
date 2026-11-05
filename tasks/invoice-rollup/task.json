@@ -1,0 +1,20 @@
+{
+  "id": "invoice-rollup",
+  "title": "Roll up invoices per customer in one currency",
+  "prompt": "The workspace holds orders.csv and rates.json. Produce summary.json with the USD total per customer for every order that is not cancelled (two decimals), the number of orders you counted as order_count, and currency set to USD. Then write report.md whose first content line is 'Top customer: <name> (USD <total>)' naming the customer with the largest total.",
+  "tools": ["list_files", "read_file", "write_file"],
+  "skills": ["skills/money-hygiene.md"],
+  "time_cap_s": 340,
+  "checks": [
+    {"type": "file_exists", "path": "summary.json"},
+    {"type": "json_value", "path": "summary.json", "pointer": "currency", "equals": "USD"},
+    {"type": "json_value", "path": "summary.json", "pointer": "order_count", "equals": 20},
+    {"type": "json_keys", "path": "summary.json", "pointer": "totals", "equals": ["Acme", "Globex", "Initech", "Umbrella"]},
+    {"type": "json_value", "path": "summary.json", "pointer": "totals.Acme", "equals": 1687.01, "tolerance": 0.005},
+    {"type": "json_value", "path": "summary.json", "pointer": "totals.Globex", "equals": 3819.97, "tolerance": 0.005},
+    {"type": "json_value", "path": "summary.json", "pointer": "totals.Initech", "equals": 3318.72, "tolerance": 0.005},
+    {"type": "json_value", "path": "summary.json", "pointer": "totals.Umbrella", "equals": 1215.55, "tolerance": 0.005},
+    {"type": "file_exists", "path": "report.md"},
+    {"type": "text_contains", "path": "report.md", "text": "Top customer: Globex (USD 3819.97)"}
+  ]
+}

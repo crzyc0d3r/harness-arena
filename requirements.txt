@@ -1,0 +1,3 @@
+# Runtime: Python 3.10+ standard library only. Nothing to install to run the arena.
+# The test suite uses unittest from the standard library; pytest also collects it if you prefer:
+# pytest>=8

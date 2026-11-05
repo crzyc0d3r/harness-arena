@@ -1,0 +1,24 @@
+{
+  "id": "log-triage",
+  "title": "Count incident errors per service and name who to page",
+  "prompt": "The workspace holds app.log and services.json. For the incident window 02:00 (inclusive) to 03:00 (exclusive) UTC, count ERROR requests per service, counting a retried request (same req= id) once. Write incidents.json with window {start, end}, total_errors, and services mapping each service that had errors to {errors, owner}, where owner comes from services.json. Then write oncall.md containing the line 'Page: <owner> (<service>, <n> errors)' for the service with the most errors.",
+  "tools": ["list_files", "read_file", "write_file"],
+  "skills": ["skills/log-forensics.md"],
+  "time_cap_s": 450,
+  "checks": [
+    {"type": "file_exists", "path": "incidents.json"},
+    {"type": "json_value", "path": "incidents.json", "pointer": "window.start", "equals": "02:00"},
+    {"type": "json_value", "path": "incidents.json", "pointer": "window.end", "equals": "03:00"},
+    {"type": "json_value", "path": "incidents.json", "pointer": "total_errors", "equals": 26},
+    {"type": "json_keys", "path": "incidents.json", "pointer": "services", "equals": ["auth", "checkout", "inventory", "notify", "search"]},
+    {"type": "json_value", "path": "incidents.json", "pointer": "services.checkout.errors", "equals": 11},
+    {"type": "json_value", "path": "incidents.json", "pointer": "services.auth.errors", "equals": 6},
+    {"type": "json_value", "path": "incidents.json", "pointer": "services.search.errors", "equals": 5},
+    {"type": "json_value", "path": "incidents.json", "pointer": "services.inventory.errors", "equals": 2},
+    {"type": "json_value", "path": "incidents.json", "pointer": "services.notify.errors", "equals": 2},
+    {"type": "json_value", "path": "incidents.json", "pointer": "services.checkout.owner", "equals": "payments-oncall"},
+    {"type": "json_value", "path": "incidents.json", "pointer": "services.auth.owner", "equals": "identity-oncall"},
+    {"type": "file_exists", "path": "oncall.md"},
+    {"type": "text_contains", "path": "oncall.md", "text": "Page: payments-oncall (checkout, 11 errors)"}
+  ]
+}

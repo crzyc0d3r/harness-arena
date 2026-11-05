@@ -1,0 +1,7 @@
+{
+  "checkout": {"owner": "payments-oncall", "tier": 1},
+  "search": {"owner": "discovery-oncall", "tier": 2},
+  "auth": {"owner": "identity-oncall", "tier": 1},
+  "inventory": {"owner": "supply-oncall", "tier": 2},
+  "notify": {"owner": "messaging-oncall", "tier": 3}
+}

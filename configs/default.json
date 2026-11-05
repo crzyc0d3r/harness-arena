@@ -1,0 +1,14 @@
+{
+  "configs": [
+    {"harness": "single-pass", "model": "swift-s"},
+    {"harness": "single-pass", "model": "core-m"},
+    {"harness": "single-pass", "model": "apex-l"},
+    {"harness": "plan-verify", "model": "swift-s"},
+    {"harness": "plan-verify", "model": "core-m"},
+    {"harness": "plan-verify", "model": "apex-l"},
+    {"harness": "review-swarm", "model": "swift-s"},
+    {"harness": "review-swarm", "model": "core-m"},
+    {"harness": "review-swarm", "model": "apex-l"},
+    {"harness": "shortcut", "model": "core-m"}
+  ]
+}
