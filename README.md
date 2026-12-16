@@ -1,4 +1,4 @@
-# harness-arena
+# Harness Arena
 
 Benchmark **agent harnesses** side by side: run one task across several harness × model
 configurations, give every configuration the same prompt, files, tools, skills and evaluation
@@ -34,25 +34,7 @@ and can a cheaper one still pass".
 
 ## How a run works
 
-```mermaid
-flowchart TD
-    T["Task<br/>prompt · files · tools · skills · checks · time cap"] -->|fingerprint| M{"Matrix<br/>harness × model × N runs"}
-    M --> W["Fresh workspace<br/>task files staged"]
-    W --> H["Harness loop<br/>single-pass · plan-verify · review-swarm · shortcut"]
-    H <-->|"turns"| SM["Simulated model<br/>accuracy · price · speed · context rot"]
-    H -->|"read / write / list"| TB["ToolBox<br/>logs every call, workspace-only"]
-    SM -.->|bills tokens, advances clock| L["Ledger<br/>fresh in · cached in · output · wall time"]
-    TB -.->|bills calls| L
-    L -->|"clock passes cap"| C["Cancelled<br/>graded as it stands"]
-    TB -->|"tool not granted"| F["Finding<br/>listed, not scored"]
-    H --> G["Checks<br/>deterministic, files only"]
-    C --> G
-    G --> R["Run record<br/>verdict · cost · time · tokens · artifacts"]
-    F --> R
-    R --> K{"Gate<br/>pass rate ≥ threshold,<br/>every run scored"}
-    K -->|qualified| Q["Rank by cost, then time"]
-    K -->|not qualified| X["Listed below, never recommended"]
-```
+![Harness Arena · Architecture and data flow](docs/architecture.svg)
 
 The rules that decide a row:
 
